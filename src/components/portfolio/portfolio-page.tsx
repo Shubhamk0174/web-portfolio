@@ -2,6 +2,8 @@ import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 
 import { projects, type Project } from "@/data/projects";
+import linkedinIcon from "@/assets/icons/linkedin.svg";
+import { cn } from "@/lib/utils";
 import { ProjectVisual } from "./project-visual";
 import { ProjectDialog } from "./project-dialog";
 
@@ -11,53 +13,106 @@ export function PortfolioPage() {
   return (
     <div className="portfolio-site simple-portfolio" id="top">
       <header className="simple-header">
-        <a href="#top" className="simple-name">Shubham Kumar<span>Web design & development</span></a>
-        <a className="simple-contact-link" href="mailto:shubhamkumar.codes@gmail.com">
-          Get in touch <ArrowUpRight size={16} />
+        <a href="#top" className="simple-name">
+          Shubham Kumar
+          <span>Web design and development</span>
         </a>
+        <div className="simple-header-actions">
+          <a
+            className="simple-social-link"
+            href="https://www.linkedin.com/in/shubhamkumar-profile"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn profile"
+          >
+            <img src={linkedinIcon} alt="" width={20} height={20} />
+          </a>
+          <a className="simple-contact-link" href="mailto:shubhamkumar.codes@gmail.com">
+            Get in touch <ArrowUpRight size={15} />
+          </a>
+        </div>
       </header>
 
       <main className="simple-main">
-        <div className="simple-work-heading"><h2>Selected work</h2><span>01 — 04 / Websites & digital products</span></div>
-        <div className="projects-grid">
-          {projects.map((project) => (
-            <article className="project-card" key={project.id}>
-              <button
-                className="project-card-button"
-                onClick={() => setSelectedProject(project)}
-                aria-label={`View ${project.title} project details`}
-              >
-                <div className="project-card-visual">
-                  <ProjectVisual project={project} priority={project.number === "01"} />
-                </div>
-              </button>
-              <div className="simple-project-caption">
-                  <div>
-                    <span className="simple-project-number">{project.number} / {new URL(project.url).hostname}</span>
-                    <h2>{project.title}</h2>
-                    <p>{project.categories.join(" · ")}</p>
-                    <p className="simple-project-description">{project.tagline}</p>
-                  </div>
+        <div className="simple-work-heading">
+          <h1>Featured work</h1>
+          <span>Click on any project to explore more about it</span>
+        </div>
+
+        <div className="showcase-grid">
+          {projects.map((project, index) => (
+            <article className="showcase-card" key={project.id}>
+              <div className="showcase-card-frame">
+                <button
+                  type="button"
+                  className="showcase-card-media"
+                  onClick={() => setSelectedProject(project)}
+                  aria-label={`View details for ${project.title}`}
+                >
+                  <ProjectVisual
+                    project={project}
+                    className={cn(
+                      "showcase-card-visual",
+                      project.fit === "contain" && "showcase-card-visual--contain",
+                    )}
+                    priority={index < 2}
+                  />
+                </button>
+
+                <a
+                  className="showcase-card-visit"
+                  href={project.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Visit ${project.title} website`}
+                >
+                  Visit website <ArrowUpRight size={14} />
+                </a>
               </div>
-              <div className="simple-project-actions">
-                <button className="simple-details-link" onClick={() => setSelectedProject(project)} aria-label={`Read about ${project.title}`}>Project details</button>
-                <a className="project-visit-link" href={project.url} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${project.title} website`}>Visit website <ArrowUpRight size={16} /></a>
+
+              <div className="showcase-card-bar">
+                <div className="showcase-card-heading">
+                  <button
+                    type="button"
+                    className="showcase-card-title"
+                    onClick={() => setSelectedProject(project)}
+                  >
+                    {project.title}
+                  </button>
+                  <p className="showcase-card-label">{project.label}</p>
+                </div>
               </div>
             </article>
           ))}
         </div>
 
         <section className="simple-contact" id="contact" aria-label="Contact">
-          <span>Have something in mind?</span>
-          <a href="mailto:shubhamkumar.codes@gmail.com">shubhamkumar.codes@gmail.com <ArrowUpRight size={22} /></a>
+          <span>Have a project in mind?</span>
+          <div className="simple-contact-links">
+            <a href="mailto:shubhamkumar.codes@gmail.com">
+              shubhamkumar.codes@gmail.com <ArrowUpRight size={18} />
+            </a>
+            <a
+              href="https://www.linkedin.com/in/shubhamkumar-profile"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              LinkedIn <ArrowUpRight size={18} />
+            </a>
+          </div>
         </section>
       </main>
 
-      <footer className="simple-footer"><span>© 2026 Shubham Kumar</span><a href="#top">Back to top ↑</a></footer>
+      <footer className="simple-footer">
+        <span>© 2026 Shubham Kumar</span>
+        <a href="#top">Back to top</a>
+      </footer>
 
       <ProjectDialog
         project={selectedProject}
-        onOpenChange={(open) => { if (!open) setSelectedProject(null); }}
+        onOpenChange={(open) => {
+          if (!open) setSelectedProject(null);
+        }}
       />
     </div>
   );
