@@ -2,6 +2,7 @@ import typiqPreview from "@/assets/projects/typiq.webp";
 import halidePreview from "@/assets/projects/halide.webp";
 import nivaasPreview from "@/assets/projects/nivaas.webp";
 import verbenaPreview from "@/assets/projects/verbena.webp";
+import lamplighterPreview from "@/assets/projects/the-last-lamplighter.webp";
 import parkezyPreview from "@/assets/projects/parkezy.webp";
 
 export interface Project {
@@ -124,6 +125,33 @@ export const projects: Project[] = [
       {
         title: "Visual direction",
         text: "Sunlit interiors, food photography, soft cream surfaces and green accents create a warm, relaxed atmosphere.",
+      },
+    ],
+  },
+  {
+    id: "the-last-lamplighter",
+    title: "The Last Lamplighter",
+    label: "3D browser game",
+    tagline: "A story-driven 3D island adventure built for the browser.",
+    categories: ["3D game", "Interactive experience"],
+    url: "https://the-last-lamplighter.iamshubham.in/",
+    preview: lamplighterPreview,
+    previewWidth: 1650,
+    previewHeight: 1000,
+    surface: "#235f7a",
+    summary: "An atmospheric WebGL island exploration game centred on a darkened harbour and lighthouse.",
+    details: [
+      {
+        title: "The experience",
+        text: "The Last Lamplighter is a playable 3D story set across a coastal island with a harbour dock, village, windmill, pond walkways, ruins, and a hilltop lighthouse.",
+      },
+      {
+        title: "What it includes",
+        text: "Interactive characters and dialogue, guided objectives, a top-down island map, save-and-continue progress, and a companion Asset Studio.",
+      },
+      {
+        title: "Visual direction",
+        text: "Stylised low-poly geometry, warm sunset-to-harbour lighting, and a clean parchment-style UI frame the island world without clutter.",
       },
     ],
   },
