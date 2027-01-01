@@ -1,0 +1,59 @@
+@import 'tailwindcss' source('../');
+
+/* Inclusive limits match the original responsive layout. Define wider limits first. */
+@custom-variant down-1070 (@media (max-width: 1070px));
+@custom-variant down-1010 (@media (max-width: 1010px));
+@custom-variant down-950 (@media (max-width: 950px));
+@custom-variant down-850 (@media (max-width: 850px));
+@custom-variant down-780 (@media (max-width: 780px));
+@custom-variant down-660 (@media (max-width: 660px));
+@custom-variant down-560 (@media (max-width: 560px));
+@custom-variant down-385 (@media (max-width: 385px));
+@custom-variant down-375 (@media (max-width: 375px));
+@custom-variant down-355 (@media (max-width: 355px));
+@custom-variant mid-card (@media (min-width: 661px) and (max-width: 820px));
+
+@theme inline {
+  --font-sans: var(--inter), Arial, sans-serif;
+}
+@theme {
+  --color-ink: #101012;
+  --color-accent: #244fff;
+  --color-muted: #55565d;
+  --color-line: #e3e3e7;
+  --color-mist: #f3f4f7;
+  --animate-dialog: pop 0.24s ease-out;
+  --animate-copied: copy-success 0.45s ease;
+  --animate-copy-error: copy-shake 0.36s;
+
+  @keyframes pop {
+    from {
+      opacity: 0.2;
+      transform: translateY(10px) scale(0.99);
+    }
+  }
+  @keyframes copy-success {
+    0%,
+    100% {
+      transform: scale(1);
+    }
+    25% {
+      transform: scale(0.85);
+    }
+    58% {
+      transform: scale(1.12);
+    }
+  }
+  @keyframes copy-shake {
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+    30% {
+      transform: translateX(-4px);
+    }
+    70% {
+      transform: translateX(4px);
+    }
+  }
+}
