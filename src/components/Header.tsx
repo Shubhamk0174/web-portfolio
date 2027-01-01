@@ -1,7 +1,25 @@
+import Link from 'next/link';
 import { contact } from '@/content/profile';
 import { darkPill, pageWidth } from './ui/classes';
 
-export default function Header() {
+export default function Header({ homeHref = '#top' }: { homeHref?: string }) {
+  const brandClass = 'inline-flex items-center gap-4';
+  const brandLabel = contact.name + ' home';
+  const brand = (
+    <>
+      <img
+        width="70"
+        height="40"
+        src="/assets/mark.svg"
+        alt=""
+        className="w-[4.15rem] down-660:w-[3.4rem]"
+      />
+      <span className="leading-tight down-660:sr-only">
+        <strong className="block text-lg tracking-[-.04em]">{contact.name}</strong>
+        <span className="text-sm text-muted">Web design and development</span>
+      </span>
+    </>
+  );
   return (
     <header
       className={
@@ -9,19 +27,15 @@ export default function Header() {
         ' flex items-center justify-between gap-3 pt-7 pb-[clamp(3.25rem,5.2vw,5rem)] down-660:pt-5 down-660:pb-10'
       }
     >
-      <a href="#top" className="inline-flex items-center gap-4" aria-label={contact.name + ' home'}>
-        <img
-          width="70"
-          height="40"
-          src="/assets/mark.svg"
-          alt=""
-          className="w-[4.15rem] down-660:w-[3.4rem]"
-        />
-        <span className="leading-tight down-660:sr-only">
-          <strong className="block text-lg tracking-[-.04em]">{contact.name}</strong>
-          <span className="text-sm text-muted">Web design and development</span>
-        </span>
-      </a>
+      {homeHref.startsWith('#') ? (
+        <a href={homeHref} className={brandClass} aria-label={brandLabel}>
+          {brand}
+        </a>
+      ) : (
+        <Link href={homeHref} className={brandClass} aria-label={brandLabel}>
+          {brand}
+        </Link>
+      )}
       <nav aria-label="Contact" className="flex items-center gap-8 down-660:gap-4">
         <a
           href={contact.linkedin}
